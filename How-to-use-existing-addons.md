@@ -14,19 +14,21 @@ If you want to use the wicket-tooltipster addon in your wicket aplication you ha
 
 Now you can use the wicket-tooltipster addon to generate javascript for the library tooltipster.js and add it to a behavior class. The awesome tooltipster.js library creates tooltips for components so if you want to add a tooltip for a Label you have to create this Label instance and an instance of the TooltipsterSettings:
 
-
 ```java
-Label label = ComponentFactory.newLabel("tooltip", Model.of("A tooltip."));
+Label label = new Label("tooltip", Model.of("A tooltip."));
+label.setOutputMarkupId(true);
 add(label);
 TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();
 ```
-Then you set all attributes you need for the js lib tooltipster.js:
+Consider to call the label.setOutputMarkupId(true) method to the label for generate the 'id'-attribute. 
+Then you set the attributes you need for the js lib tooltipster.js:
 
 ```java
 tooltipsterSettings.getAnimation().setValue("grow");
 tooltipsterSettings.getArrow().setValue(false);
 tooltipsterSettings.getContent().setValue("Loading foo...");
 ```
+For a detailed description of all attributes of tooltipster.js consider to visit the [tooltipster.js website](http://iamceege.github.io/tooltipster/)
 If all attributes are set you have to give the tooltipsterSettings instance and the markup id from the label to a JsGenerator in this case the TooltipsterJsGenerator:
 
 ```java
