@@ -16,9 +16,9 @@ Now you can use the wicket-tooltipster addon to generate javascript for the libr
 
 
 ```java
-final Label label = ComponentFactory.newLabel("tooltipTestLabel",
+Label label = ComponentFactory.newLabel("tooltipTestLabel",
 			Model.of("Im example for tooltipster."));
-final TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();
+TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();
 ```
 Then you set all attributes you need for the js lib tooltipster.js:
 
