@@ -11,3 +11,32 @@ If you want to use the wicket-tooltipster addon in your wicket aplication you ha
    <artifactId>wicket-tooltipster</artifactId>
 </dependency>
 ```
+
+Now you can use the wicket-tooltipster addon to generate javascript for the library tooltipster.js and add it to a behavior class. The awesome tooltipster.js library creates tooltips for components so if you want to add a tooltip for a Label you have to create this Label instance and an instance of the TooltipsterSettings:
+
+
+`		final Label label = ComponentFactory.newLabel("tooltipTestLabel",
+			Model.of("Im example for tooltipster."));
+		final TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();`
+
+Then you set all attributes you need for the js lib tooltipster.js:
+
+`		tooltipsterSettings.getAnimation().setValue("grow");
+		tooltipsterSettings.getArrow().setValue(false);
+		tooltipsterSettings.getContent().setValue("Loading foo...");`
+
+If you set all attributes you need you give the tooltipsterSettings instance and the markup id from the label to a JsGenerator in this case the TooltipsterJsGenerator:
+
+`		final TooltipsterJsGenerator tooltipsterJsGenerator = new TooltipsterJsGenerator(
+			tooltipsterSettings, label.getMarkupId());
+		final String js = tooltipsterJsGenerator.generateJs();`
+
+This generates the needed javascript code that you have to add to the label over a Behavior. I have implemented an Behavior(JavascriptAppenderBehavior) that does this:
+
+`		label.add(JavascriptAppenderBehavior.builder().id("tooltip_" + label.getMarkupId())
+			.javascript(js).build());
+		add(label);`
+
+At the end you add the label to the parent component.
+
+The class JavascriptAppenderBehavior is in the lib jaulp.wicket.behaviors project.
