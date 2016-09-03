@@ -44,4 +44,4 @@ label.add(JavascriptAppenderBehavior.builder().id("tooltip_" + label.getMarkupId
 ```
 At the end you add the label to the parent component.
 
-The class JavascriptAppenderBehavior is in the lib jaulp.wicket.behaviors project.
+The class JavascriptAppenderBehavior is in the lib jaulp.wicket.behaviors project. It is a Behavior that adds javascript to a component over a Behavior. You can create of course your own Behavior that does this.
