@@ -16,15 +16,15 @@ Now you can use the wicket-tooltipster addon to generate javascript for the libr
 
 
 ```java
-Label label = ComponentFactory.newLabel("tooltipTestLabel", Model.of("Im example for tooltipster."));
+Label label = ComponentFactory.newLabel("tooltip", Model.of("A tooltip."));
 TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();
 ```
 Then you set all attributes you need for the js lib tooltipster.js:
 
 ```java
-		tooltipsterSettings.getAnimation().setValue("grow");
-		tooltipsterSettings.getArrow().setValue(false);
-		tooltipsterSettings.getContent().setValue("Loading foo...");`
+tooltipsterSettings.getAnimation().setValue("grow");
+tooltipsterSettings.getArrow().setValue(false);
+tooltipsterSettings.getContent().setValue("Loading foo...");`
 ```
 If you set all attributes you need you give the tooltipsterSettings instance and the markup id from the label to a JsGenerator in this case the TooltipsterJsGenerator:
 
