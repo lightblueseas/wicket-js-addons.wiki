@@ -24,21 +24,21 @@ Then you set all attributes you need for the js lib tooltipster.js:
 ```java
 tooltipsterSettings.getAnimation().setValue("grow");
 tooltipsterSettings.getArrow().setValue(false);
-tooltipsterSettings.getContent().setValue("Loading foo...");`
+tooltipsterSettings.getContent().setValue("Loading foo...");
 ```
-If you set all attributes you need you give the tooltipsterSettings instance and the markup id from the label to a JsGenerator in this case the TooltipsterJsGenerator:
+If all attributes are set you have to give the tooltipsterSettings instance and the markup id from the label to a JsGenerator in this case the TooltipsterJsGenerator:
 
 ```java
-		final TooltipsterJsGenerator tooltipsterJsGenerator = new TooltipsterJsGenerator(
+TooltipsterJsGenerator tooltipsterJsGenerator = new TooltipsterJsGenerator(
 			tooltipsterSettings, label.getMarkupId());
-		final String js = tooltipsterJsGenerator.generateJs();`
+String js = tooltipsterJsGenerator.generateJs();
 ```
 This generates the needed javascript code that you have to add to the label over a Behavior. I have implemented an Behavior(JavascriptAppenderBehavior) that does this:
 
 ```java
-		label.add(JavascriptAppenderBehavior.builder().id("tooltip_" + label.getMarkupId())
+label.add(JavascriptAppenderBehavior.builder().id("tooltip_" + label.getMarkupId())
 			.javascript(js).build());
-		add(label);`
+add(label);
 ```
 At the end you add the label to the parent component.
 
