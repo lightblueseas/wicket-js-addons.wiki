@@ -17,6 +17,7 @@ Now you can use the wicket-tooltipster addon to generate javascript for the libr
 
 ```java
 Label label = ComponentFactory.newLabel("tooltip", Model.of("A tooltip."));
+add(label);
 TooltipsterSettings tooltipsterSettings = TooltipsterSettings.builder().build();
 ```
 Then you set all attributes you need for the js lib tooltipster.js:
@@ -38,7 +39,6 @@ This generates the needed javascript code that you have to add to the label over
 ```java
 label.add(JavascriptAppenderBehavior.builder().id("tooltip_" + label.getMarkupId())
 			.javascript(js).build());
-add(label);
 ```
 At the end you add the label to the parent component.
 
