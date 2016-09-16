@@ -4,18 +4,18 @@ First we create a maven project with the name wicket-iscroll with the parent pro
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" 
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  
-  	<parent>
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
 		<groupId>de.alpharogroup</groupId>
 		<artifactId>wicket-js-addons</artifactId>
 		<version>7.3.0</version>
 		<relativePath></relativePath>
 	</parent>
-  
-  <artifactId>wicket-iscroll</artifactId>
+
+	<artifactId>wicket-iscroll</artifactId>
 
 	<licenses>
 		<license>
@@ -32,7 +32,7 @@ First we create a maven project with the name wicket-iscroll with the parent pro
 			<artifactId>wicket-js-addons-core</artifactId>
 		</dependency>
 	</dependencies>
-	  
+
 </project>
 ```
 
