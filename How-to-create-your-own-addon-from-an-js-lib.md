@@ -63,4 +63,156 @@ public class IscrollResourceReference extends JavaScriptResourceReference
 }
 ```
 
-In the same directory you have to put the iscroll.js
+In the same directory you have to put the iscroll.js. Iscroll have more modules. If you want to include the other modules of Iscroll you can include them by overwrite the method getDependencies.
+
+The next step is to create the Settings class for the options of the Iscroll.
+
+```java
+package de.alpharogroup.wicket.js.addon.iscroll;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import de.alpharogroup.wicket.js.addon.core.Settings;
+import de.alpharogroup.wicket.js.addon.core.StringTextType;
+import de.alpharogroup.wicket.js.addon.core.StringTextValue;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+
+
+/**
+ * This class encapsulates various settings for the spin js library. See the documentation for the
+ * spin js library for further information.
+ */
+@Getter
+@EqualsAndHashCode
+@ToString
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder
+public class IscrollSettings implements Settings
+{
+
+	/**
+	 * The serialVersionUID
+	 */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Listen to the mouse wheel event. Default: false
+	 */
+	private final StringTextValue<Boolean> mouseWheel = new StringTextValue<>("mouseWheel",
+		StringTextType.BOOLEAN);
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public Set<StringTextValue<?>> asSet()
+	{
+		final Set<StringTextValue<?>> allSettings = new HashSet<>();
+		allSettings.add(getMouseWheel());
+		return allSettings;
+	}
+
+}
+```
+
+For simplicity we set only one option, the mouseWheel. To achieve all the options we have to implement them in the settings class.
+
+The next step is to implement the JsGenerator class.
+
+```java
+package de.alpharogroup.wicket.js.addon.iscroll;
+
+import java.util.Map;
+
+import org.apache.wicket.util.lang.Args;
+
+import de.alpharogroup.wicket.js.addon.core.JavascriptGenerator;
+
+public class IscrollJsGenerator extends JavascriptGenerator<IscrollSettings>
+{
+
+	/**
+	 * The serialVersionUID
+	 */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Instantiates a new {@link IscrollJsGenerator}.
+	 *
+	 * @param settings
+	 *            the settings for the Iscroll library.
+	 * @param componentId
+	 *            the component id
+	 */
+	public IscrollJsGenerator(final IscrollSettings settings, final String componentId)
+	{
+		super(settings);
+		setMethodName("IScroll");
+		setComponentId(Args.notNull(componentId, "componentId"));
+		setWithComponentId(true);
+	}
+
+	/**
+	 * Generates the javascript template code from the given map and the given method name that will
+	 * be used to interpolate with the values of the given map.
+	 *
+	 * @param variables
+	 *            the map with the javascript options.
+	 * @param methodName
+	 *            The method name.
+	 * @return The generated javascript from the given map and the given method name.
+	 */
+	@Override
+	public String generateJavascriptTemplateContent(final Map<String, Object> variables,
+		final String methodName)
+	{
+		final StringBuilder sb = new StringBuilder();
+		sb.append("new");
+		sb.append(" ");
+		sb.append(methodName);
+		sb.append("(");
+		sb.append("'#");
+		sb.append(getComponentId());
+		sb.append("', ");
+		if (0 < variables.size())
+		{
+			generateJsOptionsForTemplateContent(variables, sb);
+		}
+		sb.append(");");
+		return sb.toString();
+	}
+
+}
+```
+
+We create a unit test for see what is the result of the JsGenerator:
+
+```java
+package de.alpharogroup.wicket.js.addon.iscroll;
+
+import org.junit.Test;
+
+public class IscrollJsGeneratorTest
+{
+
+	@Test
+	public void testIscrollJsGenerator()
+	{
+		final IscrollSettings iscrollSettings = IscrollSettings.builder().build();
+		iscrollSettings.getMouseWheel().setValue(Boolean.TRUE);
+		final IscrollJsGenerator iscrollJsGenerator = new IscrollJsGenerator(iscrollSettings,
+			"foo-component-id");
+		final String result = iscrollJsGenerator.generateJs();
+
+		System.out.println(result);
+	}
+
+}
+```
+
