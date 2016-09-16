@@ -16,7 +16,23 @@ First we create a maven project with the name wicket-iscroll with the parent pro
 	</parent>
   
   <artifactId>wicket-iscroll</artifactId>
-  
+
+	<licenses>
+		<license>
+			<name>MIT license</name>
+			<url>
+				http://www.opensource.org/licenses/mit-license.php
+			</url>
+		</license>
+	</licenses>
+
+	<dependencies>
+		<dependency>
+			<groupId>de.alpharogroup</groupId>
+			<artifactId>wicket-js-addons-core</artifactId>
+		</dependency>
+	</dependencies>
+	  
 </project>
 ```
 
