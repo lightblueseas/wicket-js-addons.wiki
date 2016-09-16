@@ -216,7 +216,11 @@ public class IscrollJsGeneratorTest
 }
 ```
 The output should see like this:
-
+```
 new IScroll('#foo-component-id', {
 mouseWheel: true
 });
+```
+
+
+
