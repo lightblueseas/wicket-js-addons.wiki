@@ -101,8 +101,8 @@ import lombok.ToString;
 
 
 /**
- * This class encapsulates various settings for the spin js library. See the documentation for the
- * spin js library for further information.
+ * This class encapsulates various settings for the iscroll js library. See the documentation for the
+ * iscroll js library for further information.
  */
 @Getter
 @EqualsAndHashCode
@@ -137,7 +137,7 @@ public class IscrollSettings implements Settings
 }
 ```
 
-For simplicity we set only one option, the mouseWheel. To achieve all the options we have to implement them in the settings class.
+For simplicity we set only one option, the mouseWheel. To achieve all the options we have to implement them in the settings class. For further information see the documentation of the options for the iscroll js library.
 
 The next step is to implement the JsGenerator class.
 
