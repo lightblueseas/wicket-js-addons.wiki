@@ -222,5 +222,6 @@ mouseWheel: true
 });
 ```
 
+The generated js can now be added to a Behavior. This is explained in the wiki page []()
 
 
