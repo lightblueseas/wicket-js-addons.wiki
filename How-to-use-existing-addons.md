@@ -1,4 +1,4 @@
-## HOW TO
+
 
 This is description how to use an addon. For our example we will take the wicket-tooltipster addon.
 
