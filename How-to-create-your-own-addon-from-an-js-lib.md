@@ -222,6 +222,6 @@ mouseWheel: true
 });
 ```
 
-The generated js can now be added to a Behavior. This is explained in the wiki page []()
+The generated js can now be added to a Behavior. This is explained in the wiki page [How to use existing addons](https://github.com/lightblueseas/wicket-js-addons/wiki/How-to-use-existing-addons)
 
 
